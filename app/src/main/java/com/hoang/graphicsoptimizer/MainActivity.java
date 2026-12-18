@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
     try{Shizuku.requestPermission(REQ);}catch(Exception e){toast("Không thể yêu cầu quyền: "+e.getMessage());}
   }
   String shell(String command) throws Exception {
-    Process p=Shizuku.newProcess(new String[]{"sh","-c",command},null,null);
+    java.lang.Process p=Shizuku.newProcess(new String[]{"sh","-c",command},null,null);
     ByteArrayOutputStream out=new ByteArrayOutputStream();
     InputStream in=p.getInputStream();byte[] buf=new byte[1024];int n;
     while((n=in.read(buf))!=-1)out.write(buf,0,n);
